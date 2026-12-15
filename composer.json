@@ -1,0 +1,43 @@
+{
+  "name": "crawlora/depop",
+  "description": "PHP client for Crawlora's hosted Depop API. Access fashion listing and seller search, product and seller details, categories, and facets.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "depop",
+    "depop-api",
+    "depop-scraper",
+    "depop-data",
+    "depop-product-seller-details",
+    "depop-categories",
+    "depop-facets"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Depop\\": "php/src/Crawlora/Depop/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Depop\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=depop-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-depop",
+    "docs": "https://github.com/Crawlora-org/crawlora-depop/blob/main/php/README.md"
+  }
+}

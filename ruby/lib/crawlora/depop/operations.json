@@ -1,0 +1,584 @@
+{
+  "platform": "depop",
+  "operationCount": 10,
+  "operationIds": [
+    "depop-brands",
+    "depop-categories",
+    "depop-item",
+    "depop-item-similar",
+    "depop-search",
+    "depop-search-facets",
+    "depop-search-sellers",
+    "depop-shop",
+    "depop-sizes",
+    "depop-suggest"
+  ],
+  "methods": {
+    "brands": "depop-brands",
+    "categories": "depop-categories",
+    "item": "depop-item",
+    "item_similar": "depop-item-similar",
+    "search": "depop-search",
+    "search_sellers": "depop-search-sellers",
+    "search_facets": "depop-search-facets",
+    "shop": "depop-shop",
+    "sizes": "depop-sizes",
+    "suggest": "depop-suggest"
+  },
+  "operations": {
+    "depop-brands": {
+      "id": "depop-brands",
+      "method": "GET",
+      "path": "/depop/brands",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "depop-categories": {
+      "id": "depop-categories",
+      "method": "GET",
+      "path": "/depop/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "depop-item": {
+      "id": "depop-item",
+      "method": "GET",
+      "path": "/depop/item/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Depop item URL slug, e.g. from a search result's id field",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "ag_boutique-vintage-mid-rise-bootcut-levi-2476"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "depop-item-similar": {
+      "id": "depop-item-similar",
+      "method": "GET",
+      "path": "/depop/item/{slug}/similar",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Depop item URL slug, e.g. from a search result's id field",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "ag_boutique-vintage-mid-rise-bootcut-levi-2476"
+        },
+        {
+          "description": "Max results per page, 1-150",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 24
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_cursor field. Omit for the first page.",
+          "in": "query",
+          "name": "after",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "depop-search": {
+      "id": "depop-search",
+      "method": "GET",
+      "path": "/depop/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "price_min",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "price_max",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "colours",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "on_sale",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "subcategory",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "gender",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "is_kids",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "brand_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sizes",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text keyword search",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "nike jacket"
+        },
+        {
+          "description": "Minimum listing price in USD",
+          "in": "query",
+          "name": "price_min",
+          "type": "number",
+          "x-example": 15
+        },
+        {
+          "description": "Maximum listing price in USD",
+          "in": "query",
+          "name": "price_max",
+          "type": "number",
+          "x-example": 50
+        },
+        {
+          "description": "Comma-separated condition filter: brand_new, used_like_new, used_excellent, used_good, used_fair",
+          "in": "query",
+          "name": "condition",
+          "type": "string",
+          "x-example": "used_excellent,used_good"
+        },
+        {
+          "description": "Comma-separated colour filter: black, grey, white, brown, tan, cream, yellow, red, burgundy, orange, pink, purple, blue, navy, green, khaki, multi",
+          "in": "query",
+          "name": "colours",
+          "type": "string",
+          "x-example": "black,white"
+        },
+        {
+          "description": "Restrict results to discounted listings",
+          "in": "query",
+          "name": "on_sale",
+          "type": "boolean"
+        },
+        {
+          "description": "Sort order: relevance, price_low_to_high, price_high_to_low",
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "price_low_to_high"
+        },
+        {
+          "description": "Depop category slug: tops, bottoms, dresses, coats-jackets, jumpsuit-and-playsuit, suits, footwear, accessories, nightwear, underwear, swim-beach-wear, fancy-dress, sleepsuits-and-bodysuits, bundles, beauty, face-masks, home, tech-accessories, film, art, books-and-magazine, music, party-supplies, sports-equipment-accesories, toys, umbrella. See GET /depop/categories for a machine-readable enumeration with names and subcategories.",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "tops"
+        },
+        {
+          "description": "Comma-separated Depop subcategory slug(s), scoped within category. See GET /depop/categories for the full list per category.",
+          "in": "query",
+          "name": "subcategory",
+          "type": "string",
+          "x-example": "tshirts,hoodies"
+        },
+        {
+          "description": "Department filter: female, male",
+          "in": "query",
+          "name": "gender",
+          "type": "string",
+          "x-example": "female"
+        },
+        {
+          "description": "Kids-department filter: true restricts results to kids items only, false excludes them, omitted returns both.",
+          "in": "query",
+          "name": "is_kids",
+          "type": "boolean"
+        },
+        {
+          "description": "Comma-separated Depop internal numeric brand ids. Not documented by Depop -- find a brand's id by browsing its depop.com/brands/<slug>/ page.",
+          "in": "query",
+          "name": "brand_ids",
+          "type": "string",
+          "x-example": "219"
+        },
+        {
+          "description": "Comma-separated Depop size composite ids (format {size_set_id}.{id}, e.g. \\",
+          "in": "query",
+          "name": "sizes",
+          "type": "string",
+          "x-example": "4.17"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_cursor field. Omit for the first page.",
+          "in": "query",
+          "name": "after",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "depop-search-sellers": {
+      "id": "depop-search-sellers",
+      "method": "GET",
+      "path": "/depop/search-sellers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Seller name or username to search for",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "vintage nike"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "depop-search-facets": {
+      "id": "depop-search-facets",
+      "method": "GET",
+      "path": "/depop/search/facets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text keyword search",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "bandage dress"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "depop-shop": {
+      "id": "depop-shop",
+      "method": "GET",
+      "path": "/depop/shop/{username}",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "price_min",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "price_max",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "colours",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "on_sale",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "subcategory",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "gender",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sizes",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Depop seller username, e.g. from a shop page URL segment",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "villafanashop"
+        },
+        {
+          "description": "Minimum listing price in USD",
+          "in": "query",
+          "name": "price_min",
+          "type": "number",
+          "x-example": 15
+        },
+        {
+          "description": "Maximum listing price in USD",
+          "in": "query",
+          "name": "price_max",
+          "type": "number",
+          "x-example": 50
+        },
+        {
+          "description": "Comma-separated condition filter: brand_new, used_like_new, used_excellent, used_good, used_fair",
+          "in": "query",
+          "name": "condition",
+          "type": "string",
+          "x-example": "used_excellent,used_good"
+        },
+        {
+          "description": "Comma-separated colour filter: black, grey, white, brown, tan, cream, yellow, red, burgundy, orange, pink, purple, blue, navy, green, khaki, multi",
+          "in": "query",
+          "name": "colours",
+          "type": "string",
+          "x-example": "black,white"
+        },
+        {
+          "description": "Restrict results to discounted listings",
+          "in": "query",
+          "name": "on_sale",
+          "type": "boolean"
+        },
+        {
+          "description": "Sort order: relevance, price_low_to_high, price_high_to_low, recently_listed",
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "price_low_to_high"
+        },
+        {
+          "description": "Depop category slug: tops, bottoms, dresses, coats-jackets, jumpsuit-and-playsuit, suits, footwear, accessories, nightwear, underwear, swim-beach-wear, fancy-dress, sleepsuits-and-bodysuits, bundles, beauty, face-masks, home, tech-accessories, film, art, books-and-magazine, music, party-supplies, sports-equipment-accesories, toys, umbrella. See GET /depop/categories for a machine-readable enumeration with names and subcategories.",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "tops"
+        },
+        {
+          "description": "Comma-separated Depop subcategory slug(s), scoped within category. See GET /depop/categories for the full list per category.",
+          "in": "query",
+          "name": "subcategory",
+          "type": "string",
+          "x-example": "tshirts"
+        },
+        {
+          "description": "Department filter: female, male",
+          "in": "query",
+          "name": "gender",
+          "type": "string",
+          "x-example": "male"
+        },
+        {
+          "description": "Comma-separated Depop size composite ids (format {size_set_id}.{id}, e.g. \\",
+          "in": "query",
+          "name": "sizes",
+          "type": "string",
+          "x-example": "54.4"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "depop-sizes": {
+      "id": "depop-sizes",
+      "method": "GET",
+      "path": "/depop/sizes",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "depop-suggest": {
+      "id": "depop-suggest",
+      "method": "GET",
+      "path": "/depop/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial search query to autocomplete",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "red corte"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

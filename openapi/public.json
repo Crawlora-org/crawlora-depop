@@ -1,0 +1,1488 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "depop.Brand": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.BrandsResponse": {
+      "properties": {
+        "brands": {
+          "items": {
+            "$ref": "#/definitions/depop.Brand"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-brands.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "depop.CategoriesResponse": {
+      "properties": {
+        "departments": {
+          "items": {
+            "$ref": "#/definitions/depop.Department"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "depop.Category": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "description": "maps to Search/Shop's category filter (-> groups=)",
+          "type": "string"
+        },
+        "subcategories": {
+          "items": {
+            "$ref": "#/definitions/depop.Subcategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "depop.Department": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/depop.Category"
+          },
+          "type": "array"
+        },
+        "gender": {
+          "description": "female, male -- empty for kidswear and everything-else",
+          "type": "string"
+        },
+        "id": {
+          "description": "womenswear, menswear, kidswear, everything-else",
+          "type": "string"
+        },
+        "is_kids": {
+          "description": "true for kidswear",
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.DepartmentFacets": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/depop.FacetCount"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "department": {
+          "type": "string"
+        },
+        "subcategories": {
+          "items": {
+            "$ref": "#/definitions/depop.FacetCount"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "depop.FacetCount": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.ItemDetailResponse": {
+      "properties": {
+        "brand_name": {
+          "type": "string"
+        },
+        "colours": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-item.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "original_price_cents": {
+          "type": "integer"
+        },
+        "photos": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_cents": {
+          "type": "integer"
+        },
+        "seller": {
+          "$ref": "#/definitions/depop.Seller"
+        },
+        "shipping_cents": {
+          "type": "integer"
+        },
+        "similar_items": {
+          "description": "SimilarItems is the item page's own \"Similar items\" carousel, when\npresent -- omitted (not an error) when the page doesn't carry one.",
+          "items": {
+            "$ref": "#/definitions/depop.ItemSummary"
+          },
+          "type": "array"
+        },
+        "sizes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.ItemSummary": {
+      "properties": {
+        "brand_name": {
+          "type": "string"
+        },
+        "colours": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-search.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "like_count": {
+          "description": "LikeCount is the listing's like count. Depop's search API only\nincludes this field when the request asks for it -- this endpoint\nalways requests it, so this is populated on every search result.\nConfirmed live 2026-08-15.",
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "photos": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_cents": {
+          "type": "integer"
+        },
+        "shipping_cents": {
+          "type": "integer"
+        },
+        "sizes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SearchFacetsResponse": {
+      "properties": {
+        "departments": {
+          "items": {
+            "$ref": "#/definitions/depop.DepartmentFacets"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-search-facets.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-search.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "has_more": {
+          "description": "HasMore indicates additional results exist beyond this page. When\ntrue, NextCursor can be passed as the next request's After field.",
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/depop.ItemSummary"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "total_results": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SearchSellersResponse": {
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "sellers": {
+          "items": {
+            "$ref": "#/definitions/depop.SellerSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "depop.Seller": {
+      "properties": {
+        "first_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "picture_url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SellerSummary": {
+      "properties": {
+        "avatar_url": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-search-sellers.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.ShopItem": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "id": {
+          "description": "URL slug, same identifier space as ItemSummary.ID",
+          "type": "string"
+        },
+        "original_price_cents": {
+          "type": "integer"
+        },
+        "price_cents": {
+          "type": "integer"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.ShopResponse": {
+      "properties": {
+        "activity_status": {
+          "type": "string"
+        },
+        "avatar_url": {
+          "type": "string"
+        },
+        "bio": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-shop.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "followers_count": {
+          "type": "integer"
+        },
+        "following_count": {
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/depop.ShopItem"
+          },
+          "type": "array"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "sold_count": {
+          "type": "integer"
+        },
+        "username": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SimilarItemsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-item-similar.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "has_more": {
+          "description": "HasMore indicates additional results exist beyond this page. When\ntrue, NextCursor can be passed as the next request's After field.",
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/depop.ItemSummary"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SizeCategory": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/definitions/depop.SizeRegion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SizeDepartment": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/depop.SizeCategory"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SizeOption": {
+      "properties": {
+        "id": {
+          "description": "ID is the value to pass in SearchOption.Sizes / ShopOption.Sizes\n(e.g. \"4.17\"). Built from Depop's own size_set_id and id\n(`{size_set_id}.{id}`) -- confirmed live 2026-08-15 that this bare\nform (without the \"-EUR\"/\"-UK\"/\"-US\"/\"-AU\" region suffix Depop's own\nUI appends for display, e.g. \"4.17-US\") is what both the search API\nand shop pages actually key off; the suffix is decorative only.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SizeRegion": {
+      "properties": {
+        "region": {
+          "type": "string"
+        },
+        "sizes": {
+          "items": {
+            "$ref": "#/definitions/depop.SizeOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SizesResponse": {
+      "properties": {
+        "departments": {
+          "items": {
+            "$ref": "#/definitions/depop.SizeDepartment"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-sizes.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "depop.Subcategory": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "description": "maps to Search's subcategory / Shop's subcategory filter",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.SuggestResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-suggest.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "query": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/depop.Suggestion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "depop.Suggestion": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/depop-suggest.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "gender": {
+          "type": "string"
+        },
+        "group": {
+          "description": "Group and SuggestedFilterLabel are present when the suggestion maps\nto a specific category (e.g. Group \"tops\", SuggestedFilterLabel\n\"in Women's Tops\") -- both omitted for a plain free-text suggestion.",
+          "type": "string"
+        },
+        "suggested_filter_label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.brandsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/depop.BrandsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/depop.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.searchFacetsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/depop.SearchFacetsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/depop.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.searchSellersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/depop.SearchSellersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.shopResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/depop.ShopResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.similarItemsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/depop.SimilarItemsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.sizesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/depop.SizesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "depop.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/depop.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/depop/brands": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Depop's full brand directory (id, name, slug), not just brands with active listings for a given search -- resolves the search endpoint's otherwise-opaque brand_ids filter to human-readable names. Public data sourced from Depop's own brand-directory API.",
+        "operationId": "depop-brands",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/depop.brandsResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Depop's full brand directory",
+        "tags": [
+          "depop"
+        ]
+      }
+    },
+    "/depop/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Depop's full department, category, and subcategory taxonomy -- every value usable with /depop/search's and /depop/shop/{username}'s category/subcategory filters. Tries a live refresh from Depop's own category-filter API first and falls back to a static snapshot on any failure, so this never errors.",
+        "operationId": "depop-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/depop.categoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Depop's category taxonomy",
+        "tags": [
+          "depop"
+        ]
+      }
+    },
+    "/depop/item/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Depop item-detail page: description, all photos, price, condition, brand, size, seller info, and a \"similar items\" carousel when the page has one.",
+        "operationId": "depop-item",
+        "parameters": [
+          {
+            "description": "Depop item URL slug, e.g. from a search result's id field",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "ag_boutique-vintage-mid-rise-bootcut-levi-2476"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/depop.ItemDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Depop item detail",
+        "tags": [
+          "depop"
+        ]
+      }
+    },
+    "/depop/item/{slug}/similar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns items similar to a given Depop listing, via Depop's dedicated similar-items API -- richer and paginated (up to 150 per page) compared to the small, non-paginated \"similar items\" carousel already included in item detail. Public data sourced from Depop's own similar-items API.",
+        "operationId": "depop-item-similar",
+        "parameters": [
+          {
+            "description": "Depop item URL slug, e.g. from a search result's id field",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "ag_boutique-vintage-mid-rise-bootcut-levi-2476"
+          },
+          {
+            "description": "Max results per page, 1-150",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 24
+          },
+          {
+            "description": "Opaque pagination cursor from a previous response's next_cursor field. Omit for the first page.",
+            "in": "query",
+            "name": "after",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/depop.similarItemsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Depop items similar to a listing",
+        "tags": [
+          "depop"
+        ]
+      }
+    },
+    "/depop/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Depop's resale-fashion marketplace by free-text keyword, with optional price, condition, colour, category, subcategory, gender, kids-department, brand, discount, and sort filters, returning listing summaries (title, price, brand, condition, like count, photos, sizes), a pagination cursor, and the total matching count.",
+        "operationId": "depop-search",
+        "parameters": [
+          {
+            "description": "Free-text keyword search",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "nike jacket"
+          },
+          {
+            "description": "Minimum listing price in USD",
+            "in": "query",
+            "name": "price_min",
+            "type": "number",
+            "x-example": 15
+          },
+          {
+            "description": "Maximum listing price in USD",
+            "in": "query",
+            "name": "price_max",
+            "type": "number",
+            "x-example": 50
+          },
+          {
+            "description": "Comma-separated condition filter: brand_new, used_like_new, used_excellent, used_good, used_fair",
+            "in": "query",
+            "name": "condition",
+            "type": "string",
+            "x-example": "used_excellent,used_good"
+          },
+          {
+            "description": "Comma-separated colour filter: black, grey, white, brown, tan, cream, yellow, red, burgundy, orange, pink, purple, blue, navy, green, khaki, multi",
+            "in": "query",
+            "name": "colours",
+            "type": "string",
+            "x-example": "black,white"
+          },
+          {
+            "description": "Restrict results to discounted listings",
+            "in": "query",
+            "name": "on_sale",
+            "type": "boolean"
+          },
+          {
+            "description": "Sort order: relevance, price_low_to_high, price_high_to_low",
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "price_low_to_high"
+          },
+          {
+            "description": "Depop category slug: tops, bottoms, dresses, coats-jackets, jumpsuit-and-playsuit, suits, footwear, accessories, nightwear, underwear, swim-beach-wear, fancy-dress, sleepsuits-and-bodysuits, bundles, beauty, face-masks, home, tech-accessories, film, art, books-and-magazine, music, party-supplies, sports-equipment-accesories, toys, umbrella. See GET /depop/categories for a machine-readable enumeration with names and subcategories.",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "tops"
+          },
+          {
+            "description": "Comma-separated Depop subcategory slug(s), scoped within category. See GET /depop/categories for the full list per category.",
+            "in": "query",
+            "name": "subcategory",
+            "type": "string",
+            "x-example": "tshirts,hoodies"
+          },
+          {
+            "description": "Department filter: female, male",
+            "in": "query",
+            "name": "gender",
+            "type": "string",
+            "x-example": "female"
+          },
+          {
+            "description": "Kids-department filter: true restricts results to kids items only, false excludes them, omitted returns both.",
+            "in": "query",
+            "name": "is_kids",
+            "type": "boolean"
+          },
+          {
+            "description": "Comma-separated Depop internal numeric brand ids. Not documented by Depop -- find a brand's id by browsing its depop.com/brands/<slug>/ page.",
+            "in": "query",
+            "name": "brand_ids",
+            "type": "string",
+            "x-example": "219"
+          },
+          {
+            "description": "Comma-separated Depop size composite ids (format {size_set_id}.{id}, e.g. \\",
+            "in": "query",
+            "name": "sizes",
+            "type": "string",
+            "x-example": "4.17"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous response's next_cursor field. Omit for the first page.",
+            "in": "query",
+            "name": "after",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/depop.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Depop listings",
+        "tags": [
+          "depop"
+        ]
+      }
+    },
+    "/depop/search-sellers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Finds Depop users/sellers by name or username. A matched result's username can be passed directly to GET /depop/shop/{username} for that seller's full shop. Public data sourced from Depop's own user-search API.",
+        "operationId": "depop-search-sellers",
+        "parameters": [
+          {
+            "description": "Seller name or username to search for",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "vintage nike"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/depop.searchSellersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Depop sellers by name",
+        "tags": [
+          "depop"
+        ]
+      }
+    },
+    "/depop/search/facets": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns result-count breakdowns per department/category/subcategory for a search query, via Depop's dedicated aggregates API -- a distinct upstream call from search itself, not embedded in its response. Public data sourced from Depop's own search-aggregates API.",
+        "operationId": "depop-search-facets",
+        "parameters": [
+          {
+            "description": "Free-text keyword search",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "bandage dress"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/depop.searchFacetsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Depop search result-count breakdowns",
+        "tags": [
+          "depop"
+        ]
+      }
+    },
+    "/depop/shop/{username}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Depop seller's public shop: profile (rating, sold count, followers, bio) plus current listings, with optional price, condition, colour, category, subcategory, gender, discount, and sort filters. Public data sourced from Depop's own shop pages.",
+        "operationId": "depop-shop",
+        "parameters": [
+          {
+            "description": "Depop seller username, e.g. from a shop page URL segment",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "villafanashop"
+          },
+          {
+            "description": "Minimum listing price in USD",
+            "in": "query",
+            "name": "price_min",
+            "type": "number",
+            "x-example": 15
+          },
+          {
+            "description": "Maximum listing price in USD",
+            "in": "query",
+            "name": "price_max",
+            "type": "number",
+            "x-example": 50
+          },
+          {
+            "description": "Comma-separated condition filter: brand_new, used_like_new, used_excellent, used_good, used_fair",
+            "in": "query",
+            "name": "condition",
+            "type": "string",
+            "x-example": "used_excellent,used_good"
+          },
+          {
+            "description": "Comma-separated colour filter: black, grey, white, brown, tan, cream, yellow, red, burgundy, orange, pink, purple, blue, navy, green, khaki, multi",
+            "in": "query",
+            "name": "colours",
+            "type": "string",
+            "x-example": "black,white"
+          },
+          {
+            "description": "Restrict results to discounted listings",
+            "in": "query",
+            "name": "on_sale",
+            "type": "boolean"
+          },
+          {
+            "description": "Sort order: relevance, price_low_to_high, price_high_to_low, recently_listed",
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "price_low_to_high"
+          },
+          {
+            "description": "Depop category slug: tops, bottoms, dresses, coats-jackets, jumpsuit-and-playsuit, suits, footwear, accessories, nightwear, underwear, swim-beach-wear, fancy-dress, sleepsuits-and-bodysuits, bundles, beauty, face-masks, home, tech-accessories, film, art, books-and-magazine, music, party-supplies, sports-equipment-accesories, toys, umbrella. See GET /depop/categories for a machine-readable enumeration with names and subcategories.",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "tops"
+          },
+          {
+            "description": "Comma-separated Depop subcategory slug(s), scoped within category. See GET /depop/categories for the full list per category.",
+            "in": "query",
+            "name": "subcategory",
+            "type": "string",
+            "x-example": "tshirts"
+          },
+          {
+            "description": "Department filter: female, male",
+            "in": "query",
+            "name": "gender",
+            "type": "string",
+            "x-example": "male"
+          },
+          {
+            "description": "Comma-separated Depop size composite ids (format {size_set_id}.{id}, e.g. \\",
+            "in": "query",
+            "name": "sizes",
+            "type": "string",
+            "x-example": "54.4"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/depop.shopResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Depop seller's shop",
+        "tags": [
+          "depop"
+        ]
+      }
+    },
+    "/depop/sizes": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Depop's full, multi-region size taxonomy -- every composite id usable with /depop/search's and /depop/shop/{username}'s sizes filter. Public data sourced from Depop's own size-filter API.",
+        "operationId": "depop-sizes",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/depop.sizesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Depop's size taxonomy",
+        "tags": [
+          "depop"
+        ]
+      }
+    },
+    "/depop/suggest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Depop's own search-box autocomplete suggestions for a partial query, including the category a suggestion maps to when relevant. Public data sourced from Depop's own search-suggestions API.",
+        "operationId": "depop-suggest",
+        "parameters": [
+          {
+            "description": "Partial search query to autocomplete",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "red corte"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/depop.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Depop search-box autocomplete",
+        "tags": [
+          "depop"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "depop"
+    }
+  ]
+}
